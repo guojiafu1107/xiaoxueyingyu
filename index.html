@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>英语小镇 · PEP小学英语单词乐园(3~6年级)</title>
+    <style>
+        /* ===== 全局重置 & 主题 ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            background: linear-gradient(145deg, #f7f0fc 0%, #e8f0fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            margin: 0;
+        }
+        .app-container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 24px 20px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.2s;
+        }
+
+        /* ===== 头部 ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1e2b4f;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo h1 span {
+            background: #ff6b4a;
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 40px;
+            letter-spacing: 0;
+        }
+        .logo small {
+            display: block;
+            font-size: 0.7rem;
+            color: #5a6c8a;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* ===== 选择器 ===== */
+        .selector-area {
+            background: white;
+            border-radius: 40px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .selector-area select {
+            border: none;
+            background: #f2f6fc;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e2b4f;
+            outline: none;
+            cursor: pointer;
+            flex: 1 1 100px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6c8a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+        .selector-area .unit-badge {
+            background: #ffedd5;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #b45309;
+            font-size: 0.85rem;
+        }
+
+        /* ===== 模式导航 ===== */
+        .mode-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: rgba(0,0,0,0.03);
+            padding: 4px;
+            border-radius: 60px;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .mode-tab {
+            flex: 1;
+            padding: 10px 4px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #5a6c8a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mode-tab.active {
+            background: white;
+            color: #1e2b4f;
+            box-shadow: 0 4px 12px rgba(0, 20, 40, 0.08);
+        }
+        .mode-tab i { font-style: normal; margin-right: 4px; }
+
+        /* ===== 游戏区域 ===== */
+        .game-panel {
+            min-height: 360px;
+            background: white;
+            border-radius: 32px;
+            padding: 24px 16px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        /* 1. 闪卡模式 */
+        .flashcard-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            perspective: 800px;
+            cursor: pointer;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        }
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .card-front {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+        .card-front .en {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .card-front .hint {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            background: rgba(255,255,255,0.15);
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+        .card-back {
+            background: #f8fafc;
+            color: #1e2b4f;
+            transform: rotateY(180deg);
+            border: 2px solid #eef2f6;
+        }
+        .card-back .cn {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #b45309;
+        }
+        .card-back .example {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .card-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            border: none;
+            background: #f1f5f9;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e2b4f;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .btn-primary {
+            background: #1e2b4f;
+            color: white;
+            box-shadow: 0 8px 18px rgba(30, 43, 79, 0.2);
+        }
+        .btn-primary:hover { background: #2d3f6b; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid #dce2ec; }
+        .btn-speak { background: #e0f2fe; color: #0369a1; border-radius: 50%; width: 48px; height: 48px; padding: 0; justify-content: center; font-size: 1.4rem; }
+        .progress-text { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+
+        /* 2. 配对模式 */
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .match-item {
+            background: #f8fafc;
+            padding: 14px 6px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+        }
+        .match-item.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+            transform: scale(0.97);
+        }
+        .match-item.matched {
+            opacity: 0.3;
+            pointer-events: none;
+            text-decoration: line-through;
+            background: #e2e8f0;
+        }
+        .match-item.wrong {
+            border-color: #ef4444;
+            background: #fef2f2;
+            animation: shake 0.2s;
+        }
+        @keyframes shake {
+            0%,100%{ transform: translateX(0); }
+            25%{ transform: translateX(-6px); }
+            75%{ transform: translateX(6px); }
+        }
+
+        /* 3. 拼写模式 */
+        .spell-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .spell-prompt {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e2b4f;
+        }
+        .spell-input-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .spell-input-area input {
+            border: 2px solid #dce2ec;
+            border-radius: 40px;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            width: 200px;
+            outline: none;
+            text-align: center;
+            font-weight: 600;
+        }
+        .spell-input-area input:focus { border-color: #2563eb; }
+        .spell-feedback {
+            font-size: 1.2rem;
+            font-weight: 600;
+            min-height: 2.5rem;
+        }
+        .spell-feedback.correct { color: #16a34a; }
+        .spell-feedback.wrong { color: #dc2626; }
+
+        .wrong-words-box {
+            margin-top: 16px;
+            background: #fef9f3;
+            border-radius: 24px;
+            padding: 12px 16px;
+            border: 1px solid #fde5d4;
+        }
+        .wrong-words-box h4 {
+            font-size: 0.8rem;
+            color: #b45309;
+            margin-bottom: 6px;
+        }
+        .wrong-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .wrong-tag {
+            background: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #fed7aa;
+            color: #92400e;
+        }
+        .btn-clear-wrong {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-size: 0.7rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        /* ===== 4. 字母学习模式 ===== */
+        .letter-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            justify-content: center;
+        }
+        .letter-tab {
+            padding: 6px 18px;
+            border-radius: 30px;
+            border: 2px solid #dce2ec;
+            background: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #5a6c8a;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .letter-tab.active {
+            background: #1e2b4f;
+            color: white;
+            border-color: #1e2b4f;
+        }
+        .letter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+            gap: 10px;
+        }
+        .letter-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+            border-radius: 16px;
+            padding: 14px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+            border: 2px solid transparent;
+            user-select: none;
+        }
+        .letter-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            border-color: #2563eb;
+        }
+        .letter-card .upper {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e2b4f;
+            line-height: 1.1;
+        }
+        .letter-card .lower {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .letter-card.vowel {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-color: #f59e0b;
+        }
+        .letter-detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 10px;
+        }
+        .letter-big {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #1e2b4f;
+            line-height: 1;
+            display: flex;
+            gap: 20px;
+        }
+        .letter-big .up {
+            color: #2563eb;
+        }
+        .letter-big .lo {
+            color: #b45309;
+        }
+        .letter-examples {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .letter-example {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 12px 20px;
+            text-align: center;
+            min-width: 100px;
+        }
+        .letter-example .eg-en {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e2b4f;
+        }
+        .letter-example .eg-cn {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .letter-voice-btn {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .letter-voice-btn:hover {
+            background: #bae6fd;
+            transform: scale(1.05);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 500px) {
+            .app-container { padding: 16px; border-radius: 32px; }
+            .logo h1 { font-size: 1.2rem; }
+            .card-front .en { font-size: 2.2rem; }
+            .card-back .cn { font-size: 2rem; }
+            .match-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .match-item { font-size: 0.9rem; padding: 10px 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+    <!-- 头部 -->
+    <div class="header">
+        <div class="logo">
+            <h1>📚 于都英语小镇 <span>PEP</span></h1>
+            <small id="subtitleInfo">🌟 三年级上册 · 同步单词乐园</small>
+        </div>
+    </div>
+
+    <!-- 选择器 -->
+    <div class="selector-area">
+        <select id="gradeSelect"></select>
+        <select id="semesterSelect"></select>
+        <select id="unitSelect"></select>
+        <span class="unit-badge" id="wordCountBadge">📖 0 词</span>
+    </div>
+
+    <!-- 模式切换 -->
+    <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="flash">🃏 闪卡</button>
+        <button class="mode-tab" data-mode="match">🧩 配对</button>
+        <button class="mode-tab" data-mode="spell">🎧 拼写</button>
+        <button class="mode-tab" data-mode="letters">🔤 字母</button>
+    </div>
+
+    <!-- 游戏面板 -->
+    <div class="game-panel" id="gamePanel">
+        <!-- 由 JS 动态渲染 -->
+    </div>
+
+    <!-- 底部错词本 (全局) -->
+    <div class="wrong-words-box" id="wrongWordsBox">
+        <h4>📕 我的错词本 <span id="wrongCount">(0)</span>
+            <button class="btn-clear-wrong" id="clearWrongBtn">清空</button>
+        </h4>
+        <div class="wrong-tags" id="wrongTags"></div>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// 1. 数据：人教版PEP 三年级~六年级 上下册 完整单词库
+// ============================================================
+const ALL_DATA = [
+    // ========== 三年级上册 (PEP 3A) ==========
+    { grade:3, semester:'上', unit:1, name:'Hello!', words:[
+        {en:'ruler',cn:'尺子'},{en:'pencil',cn:'铅笔'},{en:'eraser',cn:'橡皮'},{en:'crayon',cn:'蜡笔'},
+        {en:'bag',cn:'书包'},{en:'pen',cn:'钢笔'},{en:'pencil box',cn:'铅笔盒'},{en:'book',cn:'书'},
+        {en:'hello',cn:'你好'},{en:'hi',cn:'嗨'},{en:"I'm",cn:'我是'},{en:'my',cn:'我的'},
+        {en:'name',cn:'名字'},{en:'goodbye',cn:'再见'},{en:'bye',cn:'再见'},{en:'school',cn:'学校'},
+        {en:'open',cn:'打开'},{en:'close',cn:'关上'},{en:'show',cn:'展示'},{en:'carry',cn:'携带'}
+    ]},
+    { grade:3, semester:'上', unit:2, name:'Colours!', words:[
+        {en:'red',cn:'红色'},{en:'green',cn:'绿色'},{en:'yellow',cn:'黄色'},{en:'blue',cn:'蓝色'},
+        {en:'black',cn:'黑色'},{en:'brown',cn:'棕色'},{en:'white',cn:'白色'},{en:'orange',cn:'橙色'},
+        {en:'pink',cn:'粉色'},{en:'purple',cn:'紫色'},{en:'grey',cn:'灰色'},
+        {en:'good morning',cn:'早上好'},{en:'good afternoon',cn:'下午好'},{en:'stand up',cn:'起立'},
+        {en:'sit down',cn:'坐下'},{en:'nice',cn:'好的'},{en:'meet',cn:'遇见'},
+        {en:'colour',cn:'颜色'},{en:'turn',cn:'转动'},{en:'touch',cn:'触摸'}
+    ]},
+    { grade:3, semester:'上', unit:3, name:'Look at me!', words:[
+        {en:'head',cn:'头'},{en:'face',cn:'脸'},{en:'nose',cn:'鼻子'},{en:'mouth',cn:'嘴'},
+        {en:'eye',cn:'眼睛'},{en:'ear',cn:'耳朵'},{en:'arm',cn:'手臂'},{en:'hand',cn:'手'},
+        {en:'leg',cn:'腿'},{en:'foot',cn:'脚'},{en:'body',cn:'身体'},
+        {en:'look',cn:'看'},{en:'great',cn:'好极了'},{en:'idea',cn:'主意'},
+        {en:'make',cn:'制作'},{en:'puppet',cn:'木偶'},{en:'clap',cn:'拍手'},{en:'wave',cn:'挥动'},
+        {en:'shake',cn:'摇动'},{en:'stamp',cn:'跺脚'}
+    ]},
+    { grade:3, semester:'上', unit:4, name:'We love animals', words:[
+        {en:'cat',cn:'猫'},{en:'dog',cn:'狗'},{en:'monkey',cn:'猴子'},{en:'panda',cn:'熊猫'},
+        {en:'duck',cn:'鸭子'},{en:'pig',cn:'猪'},{en:'bird',cn:'鸟'},{en:'bear',cn:'熊'},
+        {en:'elephant',cn:'大象'},{en:'tiger',cn:'老虎'},{en:'zoo',cn:'动物园'},
+        {en:'rabbit',cn:'兔子'},{en:'mouse',cn:'老鼠'},{en:'squirrel',cn:'松鼠'},
+        {en:'funny',cn:'滑稽的'},{en:'cool',cn:'酷的'},{en:'cute',cn:'可爱的'},
+        {en:'like',cn:'喜欢'},{en:'act',cn:'表演'},{en:'love',cn:'爱'}
+    ]},
+    { grade:3, semester:'上', unit:5, name:"Let's eat!", words:[
+        {en:'bread',cn:'面包'},{en:'juice',cn:'果汁'},{en:'egg',cn:'蛋'},{en:'milk',cn:'牛奶'},
+        {en:'water',cn:'水'},{en:'cake',cn:'蛋糕'},{en:'fish',cn:'鱼'},{en:'rice',cn:'米饭'},
+        {en:'chicken',cn:'鸡肉'},{en:'hot dog',cn:'热狗'},{en:'hamburger',cn:'汉堡包'},
+        {en:'ice cream',cn:'冰淇淋'},{en:'tea',cn:'茶'},
+        {en:'please',cn:'请'},{en:'here',cn:'给你'},{en:'have',cn:'吃/喝'},
+        {en:'some',cn:'一些'},{en:'eat',cn:'吃'},{en:'drink',cn:'喝'},{en:'cut',cn:'切'}
+    ]},
+    { grade:3, semester:'上', unit:6, name:'Happy birthday!', words:[
+        {en:'one',cn:'一'},{en:'two',cn:'二'},{en:'three',cn:'三'},{en:'four',cn:'四'},
+        {en:'five',cn:'五'},{en:'six',cn:'六'},{en:'seven',cn:'七'},{en:'eight',cn:'八'},
+        {en:'nine',cn:'九'},{en:'ten',cn:'十'},
+        {en:'how old',cn:'几岁'},{en:'plate',cn:'盘子'},{en:'many',cn:'许多'},
+        {en:'birthday',cn:'生日'},{en:'happy',cn:'快乐的'},{en:'gift',cn:'礼物'},
+        {en:'surprise',cn:'惊喜'},{en:'candle',cn:'蜡烛'},{en:'jump',cn:'跳'},{en:'count',cn:'数数'}
+    ]},
+    // ========== 三年级下册 (PEP 3B) ==========
+    { grade:3, semester:'下', unit:1, name:'Welcome back to school!', words:[
+        {en:'UK',cn:'英国'},{en:'Canada',cn:'加拿大'},{en:'USA',cn:'美国'},{en:'China',cn:'中国'},
+        {en:'she',cn:'她'},{en:'he',cn:'他'},{en:'student',cn:'学生'},{en:'pupil',cn:'小学生'},
+        {en:'teacher',cn:'教师'},{en:'boy',cn:'男孩'},{en:'girl',cn:'女孩'},{en:'new',cn:'新的'},
+        {en:'friend',cn:'朋友'},{en:'today',cn:'今天'},{en:'welcome',cn:'欢迎'},
+        {en:'back',cn:'回来'},{en:'see',cn:'看见'},{en:'again',cn:'再次'},
+        {en:'and',cn:'和'},{en:'nice to meet you',cn:'很高兴见到你'}
+    ]},
+    { grade:3, semester:'下', unit:2, name:'My family', words:[
+        {en:'father',cn:'父亲'},{en:'mother',cn:'母亲'},{en:'man',cn:'男人'},{en:'woman',cn:'女人'},
+        {en:'dad',cn:'爸爸'},{en:'mum',cn:'妈妈'},{en:'grandfather',cn:'祖父'},{en:'grandmother',cn:'祖母'},
+        {en:'grandpa',cn:'爷爷'},{en:'grandma',cn:'奶奶'},
+        {en:'brother',cn:'兄弟'},{en:'sister',cn:'姐妹'},{en:'family',cn:'家庭'},
+        {en:'who',cn:'谁'},{en:'this',cn:'这个'},{en:'that',cn:'那个'},
+        {en:'beautiful',cn:'美丽的'},{en:'really',cn:'真正地'},{en:'love',cn:'爱'},{en:'me',cn:'我'}
+    ]},
+    { grade:3, semester:'下', unit:3, name:'At the zoo', words:[
+        {en:'thin',cn:'瘦的'},{en:'fat',cn:'胖的'},{en:'tall',cn:'高的'},{en:'short',cn:'矮的'},
+        {en:'long',cn:'长的'},{en:'small',cn:'小的'},{en:'big',cn:'大的'},{en:'giraffe',cn:'长颈鹿'},
+        {en:'tail',cn:'尾巴'},{en:'lion',cn:'狮子'},{en:'fox',cn:'狐狸'},
+        {en:'wolf',cn:'狼'},{en:'zebra',cn:'斑马'},{en:'deer',cn:'鹿'},
+        {en:'so',cn:'如此'},{en:'children',cn:'孩子们'},{en:'come here',cn:'过来'},
+        {en:'look at',cn:'看'},{en:'animal',cn:'动物'},{en:'cute',cn:'可爱的'}
+    ]},
+    { grade:3, semester:'下', unit:4, name:'Where is my car?', words:[
+        {en:'on',cn:'在...上'},{en:'in',cn:'在...里'},{en:'under',cn:'在...下'},{en:'chair',cn:'椅子'},
+        {en:'desk',cn:'书桌'},{en:'cap',cn:'帽子'},{en:'ball',cn:'球'},{en:'car',cn:'汽车'},
+        {en:'boat',cn:'小船'},{en:'map',cn:'地图'},{en:'toy',cn:'玩具'},
+        {en:'box',cn:'盒子'},{en:'bike',cn:'自行车'},{en:'bus',cn:'公交车'},
+        {en:'taxi',cn:'出租车'},{en:'jeep',cn:'吉普车'},
+        {en:'look',cn:'看'},{en:'find',cn:'找到'},{en:'where',cn:'哪里'},{en:'silly',cn:'傻的'}
+    ]},
+    { grade:3, semester:'下', unit:5, name:'Do you like pears?', words:[
+        {en:'pear',cn:'梨'},{en:'apple',cn:'苹果'},{en:'orange',cn:'橙子'},{en:'banana',cn:'香蕉'},
+        {en:'watermelon',cn:'西瓜'},{en:'strawberry',cn:'草莓'},{en:'grape',cn:'葡萄'},{en:'fruit',cn:'水果'},
+        {en:'lemon',cn:'柠檬'},{en:'mango',cn:'芒果'},{en:'peach',cn:'桃子'},
+        {en:'cherry',cn:'樱桃'},{en:'pineapple',cn:'菠萝'},
+        {en:'buy',cn:'买'},{en:'thanks',cn:'谢谢'},{en:'sorry',cn:'对不起'},
+        {en:'like',cn:'喜欢'},{en:'yummy',cn:'好吃的'},{en:'sour',cn:'酸的'},{en:'honey',cn:'蜂蜜'}
+    ]},
+    { grade:3, semester:'下', unit:6, name:'How many?', words:[
+        {en:'eleven',cn:'十一'},{en:'twelve',cn:'十二'},{en:'thirteen',cn:'十三'},{en:'fourteen',cn:'十四'},
+        {en:'fifteen',cn:'十五'},{en:'sixteen',cn:'十六'},{en:'seventeen',cn:'十七'},{en:'eighteen',cn:'十八'},
+        {en:'nineteen',cn:'十九'},{en:'twenty',cn:'二十'},{en:'how many',cn:'多少'},
+        {en:'kite',cn:'风筝'},{en:'beautiful',cn:'美丽的'},{en:'open',cn:'打开'},
+        {en:'balloon',cn:'气球'},{en:'number',cn:'数字'},
+        {en:'look at',cn:'看'},{en:'count',cn:'数数'},
+        {en:'so many',cn:'这么多'},{en:'see',cn:'看见'}
+    ]},
+    // ========== 四年级上册 (PEP 4A) ==========
+    { grade:4, semester:'上', unit:1, name:'My classroom', words:[
+        {en:'classroom',cn:'教室'},{en:'window',cn:'窗户'},{en:'door',cn:'门'},{en:'picture',cn:'图画'},
+        {en:'board',cn:'黑板'},{en:'light',cn:'灯'},{en:'wall',cn:'墙壁'},{en:'floor',cn:'地板'},
+        {en:'computer',cn:'计算机'},{en:"teacher's desk",cn:'讲台'},{en:'fan',cn:'风扇'},
+        {en:'near',cn:'在...旁边'},{en:'clean',cn:'打扫'},{en:'help',cn:'帮助'},
+        {en:'let',cn:'让'},{en:'open',cn:'打开'},{en:'turn on',cn:'打开'},
+        {en:'put up',cn:'张贴'},{en:'blackboard',cn:'黑板'},{en:'desk',cn:'课桌'}
+    ]},
+    { grade:4, semester:'上', unit:2, name:'My schoolbag', words:[
+        {en:'schoolbag',cn:'书包'},{en:'maths book',cn:'数学书'},{en:'English book',cn:'英语书'},
+        {en:'Chinese book',cn:'语文书'},{en:'storybook',cn:'故事书'},{en:'candy',cn:'糖果'},
+        {en:'notebook',cn:'笔记本'},{en:'toy',cn:'玩具'},{en:'key',cn:'钥匙'},
+        {en:'eraser',cn:'橡皮'},{en:'ruler',cn:'尺子'},{en:'pencil',cn:'铅笔'},
+        {en:'pen',cn:'钢笔'},{en:'pencil box',cn:'铅笔盒'},
+        {en:'lost',cn:'丢失'},{en:'so much',cn:'非常'},
+        {en:'put away',cn:'收起来'},{en:'cute',cn:'可爱的'},{en:'heavy',cn:'重的'},{en:'colour',cn:'颜色'}
+    ]},
+    { grade:4, semester:'上', unit:3, name:'My friends', words:[
+        {en:'strong',cn:'强壮的'},{en:'friendly',cn:'友好的'},{en:'quiet',cn:'安静的'},{en:'hair',cn:'头发'},
+        {en:'shoe',cn:'鞋'},{en:'glasses',cn:'眼镜'},{en:'hat',cn:'帽子'},{en:'his',cn:'他的'},
+        {en:'her',cn:'她的'},{en:'or',cn:'或者'},{en:'right',cn:'正确的'},
+        {en:'long hair',cn:'长发'},{en:'short hair',cn:'短发'},
+        {en:'big eyes',cn:'大眼睛'},{en:'small eyes',cn:'小眼睛'},
+        {en:'thin',cn:'瘦的'},{en:'tall and strong',cn:'又高又壮'},
+        {en:'boy',cn:'男孩'},{en:'girl',cn:'女孩'},{en:'name',cn:'名字'}
+    ]},
+    { grade:4, semester:'上', unit:4, name:'My home', words:[
+        {en:'bedroom',cn:'卧室'},{en:'living room',cn:'客厅'},{en:'study',cn:'书房'},{en:'kitchen',cn:'厨房'},
+        {en:'bathroom',cn:'浴室'},{en:'bed',cn:'床'},{en:'phone',cn:'电话'},{en:'table',cn:'桌子'},
+        {en:'sofa',cn:'沙发'},{en:'fridge',cn:'冰箱'},{en:'find',cn:'找到'},
+        {en:'them',cn:'他们'},{en:'where',cn:'哪里'},{en:'are',cn:'是'},
+        {en:'door',cn:'门'},{en:'window',cn:'窗户'},
+        {en:'desk',cn:'书桌'},{en:'chair',cn:'椅子'},
+        {en:'key',cn:'钥匙'},{en:'cute',cn:'可爱的'}
+    ]},
+    { grade:4, semester:'上', unit:5, name:"Dinner's ready", words:[
+        {en:'beef',cn:'牛肉'},{en:'chicken',cn:'鸡肉'},{en:'noodles',cn:'面条'},{en:'soup',cn:'汤'},
+        {en:'vegetable',cn:'蔬菜'},{en:'chopsticks',cn:'筷子'},{en:'bowl',cn:'碗'},{en:'fork',cn:'叉子'},
+        {en:'knife',cn:'刀'},{en:'spoon',cn:'勺子'},{en:'pass',cn:'传递'},
+        {en:'try',cn:'尝试'},{en:'hungry',cn:'饿的'},{en:'help yourself',cn:'随便吃'},
+        {en:'dinner',cn:'晚餐'},{en:'ready',cn:'准备好'},
+        {en:'rice',cn:'米饭'},{en:'bread',cn:'面包'},{en:'juice',cn:'果汁'},{en:'milk',cn:'牛奶'}
+    ]},
+    { grade:4, semester:'上', unit:6, name:'Meet my family!', words:[
+        {en:'parents',cn:'父母'},{en:'cousin',cn:'表兄弟/姐妹'},{en:'uncle',cn:'叔叔'},{en:'aunt',cn:'阿姨'},
+        {en:'baby brother',cn:'婴儿小弟弟'},{en:'doctor',cn:'医生'},{en:'cook',cn:'厨师'},
+        {en:'driver',cn:'司机'},{en:'farmer',cn:'农民'},{en:'nurse',cn:'护士'},
+        {en:'football player',cn:'足球运动员'},{en:'but',cn:'但是'},
+        {en:'little',cn:'小的'},{en:'puppy',cn:'小狗'},{en:'job',cn:'工作'},{en:'people',cn:'人们'},
+        {en:'grandpa',cn:'爷爷'},{en:'grandma',cn:'奶奶'},
+        {en:'sister',cn:'姐妹'},{en:'brother',cn:'兄弟'}
+    ]},
+    // ========== 四年级下册 (PEP 4B) ==========
+    { grade:4, semester:'下', unit:1, name:'My school', words:[
+        {en:'first floor',cn:'一楼'},{en:'second floor',cn:'二楼'},{en:"teachers' office",cn:'教师办公室'},
+        {en:'library',cn:'图书馆'},{en:'playground',cn:'操场'},{en:'computer room',cn:'计算机房'},
+        {en:'art room',cn:'美术教室'},{en:'music room',cn:'音乐教室'},{en:'gym',cn:'体育馆'},
+        {en:'next to',cn:'紧邻'},{en:'way',cn:'方向'},{en:'please',cn:'请'},
+        {en:'classroom',cn:'教室'},{en:'door',cn:'门'},{en:'window',cn:'窗户'},
+        {en:'desk',cn:'书桌'},{en:'chair',cn:'椅子'},{en:'blackboard',cn:'黑板'},
+        {en:'picture',cn:'图画'},{en:'teacher',cn:'老师'}
+    ]},
+    { grade:4, semester:'下', unit:2, name:'What time is it?', words:[
+        {en:'breakfast',cn:'早餐'},{en:'lunch',cn:'午餐'},{en:'dinner',cn:'晚餐'},
+        {en:'English class',cn:'英语课'},{en:'music class',cn:'音乐课'},{en:'PE class',cn:'体育课'},
+        {en:'get up',cn:'起床'},{en:'go to school',cn:'去上学'},{en:'go home',cn:'回家'},{en:'go to bed',cn:'上床睡觉'},
+        {en:"o'clock",cn:'...点钟'},{en:'hurry',cn:'赶快'},{en:'come on',cn:'快点'},{en:'just a minute',cn:'等一下'},
+        {en:'time',cn:'时间'},{en:'now',cn:'现在'},
+        {en:'over',cn:'结束'},{en:'late',cn:'迟到'},
+        {en:'ready',cn:'准备好'},{en:'kid',cn:'小孩'}
+    ]},
+    { grade:4, semester:'下', unit:3, name:'Weather', words:[
+        {en:'cold',cn:'寒冷的'},{en:'cool',cn:'凉爽的'},{en:'warm',cn:'温暖的'},{en:'hot',cn:'炎热的'},
+        {en:'sunny',cn:'晴朗的'},{en:'windy',cn:'有风的'},{en:'cloudy',cn:'多云的'},
+        {en:'snowy',cn:'下雪的'},{en:'rainy',cn:'下雨的'},{en:'weather',cn:'天气'},
+        {en:'degree',cn:'度'},{en:'world',cn:'世界'},{en:'fly',cn:'飞'},
+        {en:'outside',cn:'外面'},{en:'be careful',cn:'小心'},
+        {en:'New York',cn:'纽约'},{en:'London',cn:'伦敦'},
+        {en:'Moscow',cn:'莫斯科'},{en:'Sydney',cn:'悉尼'},{en:'Singapore',cn:'新加坡'}
+    ]},
+    { grade:4, semester:'下', unit:4, name:'At the farm', words:[
+        {en:'tomato',cn:'西红柿'},{en:'potato',cn:'土豆'},{en:'carrot',cn:'胡萝卜'},
+        {en:'green beans',cn:'豆角'},{en:'horse',cn:'马'},{en:'cow',cn:'奶牛'},{en:'sheep',cn:'绵羊'},
+        {en:'hen',cn:'母鸡'},{en:'goat',cn:'山羊'},{en:'farm',cn:'农场'},
+        {en:'these',cn:'这些'},{en:'those',cn:'那些'},{en:'garden',cn:'花园'},{en:'yummy',cn:'好吃的'},
+        {en:'animal',cn:'动物'},{en:'cute',cn:'可爱的'},
+        {en:'big',cn:'大的'},{en:'small',cn:'小的'},{en:'fat',cn:'胖的'},{en:'thin',cn:'瘦的'}
+    ]},
+    { grade:4, semester:'下', unit:5, name:'My clothes', words:[
+        {en:'clothes',cn:'衣服'},{en:'dress',cn:'连衣裙'},{en:'skirt',cn:'裙子'},{en:'pants',cn:'裤子'},
+        {en:'shirt',cn:'衬衫'},{en:'jacket',cn:'夹克'},{en:'sweater',cn:'毛衣'},{en:'coat',cn:'外套'},
+        {en:'shorts',cn:'短裤'},{en:'socks',cn:'袜子'},{en:'put on',cn:'穿上'},
+        {en:'wash',cn:'洗'},{en:'hang up',cn:'挂起'},{en:'whose',cn:'谁的'},{en:'mine',cn:'我的'},
+        {en:'T-shirt',cn:'T恤衫'},{en:'hat',cn:'帽子'},
+        {en:'take off',cn:'脱下'},{en:'pack',cn:'打包'},{en:'shoe',cn:'鞋'}
+    ]},
+    { grade:4, semester:'下', unit:6, name:'Shopping', words:[
+        {en:'glove',cn:'手套'},{en:'scarf',cn:'围巾'},{en:'umbrella',cn:'雨伞'},{en:'sunglasses',cn:'太阳镜'},
+        {en:'pretty',cn:'漂亮的'},{en:'expensive',cn:'昂贵的'},{en:'cheap',cn:'便宜的'},
+        {en:'nice',cn:'好的'},{en:'dollar',cn:'美元'},{en:'size',cn:'尺码'},
+        {en:'of course',cn:'当然'},{en:'too',cn:'太'},{en:'just',cn:'正好'},{en:'how much',cn:'多少钱'},
+        {en:'try on',cn:'试穿'},{en:'big',cn:'大的'},{en:'small',cn:'小的'},
+        {en:'long',cn:'长的'},{en:'short',cn:'短的'},{en:'pair',cn:'一双'}
+    ]},
+    // ========== 五年级上册 (PEP 5A) ==========
+    { grade:5, semester:'上', unit:1, name:"What's he like?", words:[
+        {en:'old',cn:'老的'},{en:'young',cn:'年轻的'},{en:'funny',cn:'滑稽的'},{en:'kind',cn:'善良的'},
+        {en:'strict',cn:'严格的'},{en:'polite',cn:'有礼貌的'},{en:'hard-working',cn:'勤奋的'},
+        {en:'helpful',cn:'有帮助的'},{en:'shy',cn:'害羞的'},{en:'clever',cn:'聪明的'},
+        {en:'know',cn:'知道'},{en:'speak',cn:'说'},{en:'sometimes',cn:'有时'},
+        {en:'robot',cn:'机器人'},{en:'will',cn:'将会'},{en:'finish',cn:'完成'},
+        {en:'music',cn:'音乐'},{en:'art',cn:'美术'},
+        {en:'science',cn:'科学'},{en:'maths',cn:'数学'}
+    ]},
+    { grade:5, semester:'上', unit:2, name:'My week', words:[
+        {en:'Monday',cn:'星期一'},{en:'Tuesday',cn:'星期二'},{en:'Wednesday',cn:'星期三'},
+        {en:'Thursday',cn:'星期四'},{en:'Friday',cn:'星期五'},{en:'Saturday',cn:'星期六'},
+        {en:'Sunday',cn:'星期日'},{en:'weekend',cn:'周末'},{en:'play',cn:'玩'},
+        {en:'read',cn:'读'},{en:'wash',cn:'洗'},{en:'watch',cn:'看'},
+        {en:'often',cn:'经常'},{en:'park',cn:'公园'},{en:'tired',cn:'累的'},
+        {en:'sport',cn:'运动'},{en:'should',cn:'应该'},{en:'every day',cn:'每天'},
+        {en:'schedule',cn:'日程'},{en:'do homework',cn:'做作业'}
+    ]},
+    { grade:5, semester:'上', unit:3, name:'What would you like?', words:[
+        {en:'sandwich',cn:'三明治'},{en:'salad',cn:'沙拉'},{en:'hamburger',cn:'汉堡包'},
+        {en:'ice cream',cn:'冰淇淋'},{en:'tea',cn:'茶'},{en:'fresh',cn:'新鲜的'},
+        {en:'healthy',cn:'健康的'},{en:'delicious',cn:'美味的'},{en:'hot',cn:'辣的/热的'},{en:'sweet',cn:'甜的'},
+        {en:'favourite',cn:'最喜欢的'},{en:'onion',cn:'洋葱'},{en:'love',cn:'喜爱'},{en:'dear',cn:'亲爱的'},
+        {en:'chicken',cn:'鸡肉'},{en:'beef',cn:'牛肉'},{en:'noodles',cn:'面条'},
+        {en:'soup',cn:'汤'},{en:'vegetable',cn:'蔬菜'},{en:'rice',cn:'米饭'}
+    ]},
+    { grade:5, semester:'上', unit:4, name:'What can you do?', words:[
+        {en:'sing',cn:'唱歌'},{en:'dance',cn:'跳舞'},{en:'draw',cn:'画画'},{en:'cook',cn:'烹饪'},
+        {en:'swim',cn:'游泳'},{en:'play basketball',cn:'打篮球'},{en:'speak English',cn:'说英语'},
+        {en:'play ping-pong',cn:'打乒乓球'},{en:'do kung fu',cn:'练武术'},
+        {en:'play football',cn:'踢足球'},{en:'play the pipa',cn:'弹琵琶'},
+        {en:'play the erhu',cn:'拉二胡'},{en:'do homework',cn:'做作业'},
+        {en:'read books',cn:'读书'},{en:'watch TV',cn:'看电视'},
+        {en:'wonderful',cn:'极好的'},{en:'learn',cn:'学习'},
+        {en:'any',cn:'任何'},{en:'problem',cn:'问题'},{en:'send',cn:'发送'}
+    ]},
+    { grade:5, semester:'上', unit:5, name:'There is a big bed', words:[
+        {en:'clock',cn:'钟'},{en:'plant',cn:'植物'},{en:'bottle',cn:'瓶子'},
+        {en:'water bottle',cn:'水瓶'},{en:'bike',cn:'自行车'},{en:'photo',cn:'照片'},
+        {en:'front',cn:'前面'},{en:'between',cn:'在...之间'},{en:'above',cn:'在...上面'},
+        {en:'beside',cn:'在...旁边'},{en:'behind',cn:'在...后面'},
+        {en:'move',cn:'移动'},{en:'dirty',cn:'脏的'},{en:'nature',cn:'自然'},
+        {en:'live',cn:'居住'},{en:'grandparent',cn:'祖父母'},{en:'flower',cn:'花'},
+        {en:'sofa',cn:'沙发'},{en:'table',cn:'桌子'},{en:'bed',cn:'床'}
+    ]},
+    { grade:5, semester:'上', unit:6, name:'In a nature park', words:[
+        {en:'forest',cn:'森林'},{en:'lake',cn:'湖'},{en:'river',cn:'河'},{en:'hill',cn:'小山'},
+        {en:'mountain',cn:'高山'},{en:'village',cn:'村庄'},{en:'house',cn:'房子'},
+        {en:'tree',cn:'树'},{en:'bridge',cn:'桥'},{en:'building',cn:'建筑物'},
+        {en:'rabbit',cn:'兔子'},{en:'high',cn:'高的'},{en:'nature',cn:'自然'},{en:'quiet',cn:'安静的'},
+        {en:'park',cn:'公园'},{en:'flower',cn:'花'},{en:'grass',cn:'草'},
+        {en:'path',cn:'小路'},{en:'animal',cn:'动物'},{en:'duck',cn:'鸭子'}
+    ]},
+    // ========== 五年级下册 (PEP 5B) ==========
+    { grade:5, semester:'下', unit:1, name:'My day', words:[
+        {en:'eat breakfast',cn:'吃早饭'},{en:'do morning exercises',cn:'做早操'},
+        {en:'have class',cn:'上课'},{en:'play sports',cn:'做运动'},{en:'eat dinner',cn:'吃晚饭'},
+        {en:'clean my room',cn:'打扫房间'},{en:'go for a walk',cn:'散步'},
+        {en:'go shopping',cn:'去购物'},{en:'take a dancing class',cn:'上舞蹈课'},
+        {en:'when',cn:'什么时候'},{en:'after',cn:'在...之后'},{en:'start',cn:'开始'},
+        {en:'usually',cn:'通常'},{en:'always',cn:'总是'},{en:'sometimes',cn:'有时'},
+        {en:'busy',cn:'忙碌的'},{en:'need',cn:'需要'},{en:'last',cn:'上一个'},
+        {en:'work',cn:'工作'},{en:'sound',cn:'听起来'}
+    ]},
+    { grade:5, semester:'下', unit:2, name:'My favourite season', words:[
+        {en:'spring',cn:'春天'},{en:'summer',cn:'夏天'},{en:'autumn',cn:'秋天'},{en:'winter',cn:'冬天'},
+        {en:'season',cn:'季节'},{en:'picnic',cn:'野餐'},{en:'go swimming',cn:'去游泳'},
+        {en:'pick apples',cn:'摘苹果'},{en:'make a snowman',cn:'堆雪人'},{en:'go on a picnic',cn:'去野餐'},
+        {en:'which',cn:'哪一个'},{en:'best',cn:'最好的'},{en:'snow',cn:'雪'},
+        {en:'vacation',cn:'假期'},{en:'because',cn:'因为'},{en:'lovely',cn:'可爱的'},
+        {en:'leaf',cn:'叶子'},{en:'fall',cn:'落下/秋天'},
+        {en:'paint',cn:'绘画'},{en:'good job',cn:'干得好'}
+    ]},
+    { grade:5, semester:'下', unit:3, name:'My school calendar', words:[
+        {en:'January',cn:'一月'},{en:'February',cn:'二月'},{en:'March',cn:'三月'},{en:'April',cn:'四月'},
+        {en:'May',cn:'五月'},{en:'June',cn:'六月'},{en:'July',cn:'七月'},{en:'August',cn:'八月'},
+        {en:'September',cn:'九月'},{en:'October',cn:'十月'},{en:'November',cn:'十一月'},{en:'December',cn:'十二月'},
+        {en:'few',cn:'一些'},{en:'trip',cn:'旅行'},{en:'year',cn:'年'},
+        {en:'plant',cn:'种植'},{en:'contest',cn:'比赛'},{en:'game',cn:'游戏'},
+        {en:'sports meet',cn:'运动会'},{en:'singing contest',cn:'歌唱比赛'}
+    ]},
+    { grade:5, semester:'下', unit:4, name:'When is the art show?', words:[
+        {en:'first',cn:'第一'},{en:'second',cn:'第二'},{en:'third',cn:'第三'},{en:'fourth',cn:'第四'},
+        {en:'fifth',cn:'第五'},{en:'twelfth',cn:'第十二'},{en:'twentieth',cn:'第二十'},
+        {en:'twenty-first',cn:'第二十一'},{en:'twenty-third',cn:'第二十三'},{en:'thirtieth',cn:'第三十'},
+        {en:'eleventh',cn:'第十一'},{en:'thirteenth',cn:'第十三'},{en:'fifteenth',cn:'第十五'},
+        {en:'special',cn:'特别的'},{en:'show',cn:'展览'},{en:'kitten',cn:'小猫'},
+        {en:'diary',cn:'日记'},{en:'noise',cn:'噪音'},{en:'fur',cn:'皮毛'},{en:'walk',cn:'散步'}
+    ]},
+    { grade:5, semester:'下', unit:5, name:'Whose dog is it?', words:[
+        {en:'mine',cn:'我的'},{en:'yours',cn:'你的'},{en:'his',cn:'他的'},{en:'hers',cn:'她的'},
+        {en:'theirs',cn:'他们的'},{en:'ours',cn:'我们的'},{en:'climbing',cn:'正在爬'},
+        {en:'eating',cn:'正在吃'},{en:'playing',cn:'正在玩'},{en:'jumping',cn:'正在跳'},
+        {en:'drinking',cn:'正在喝'},{en:'sleeping',cn:'正在睡'},
+        {en:'flying',cn:'正在飞'},{en:'running',cn:'正在跑'},
+        {en:'swimming',cn:'正在游泳'},{en:'walking',cn:'正在走'},
+        {en:'dancing',cn:'正在跳舞'},{en:'singing',cn:'正在唱歌'},
+        {en:'each other',cn:'互相'},{en:'excited',cn:'兴奋的'}
+    ]},
+    { grade:5, semester:'下', unit:6, name:'Work quietly!', words:[
+        {en:'doing morning exercises',cn:'正在做早操'},{en:'reading a book',cn:'正在读书'},
+        {en:'listening to music',cn:'正在听音乐'},{en:'eating lunch',cn:'正在吃午饭'},
+        {en:'keep to the right',cn:'靠右'},{en:'take turns',cn:'轮流'},{en:'talk quietly',cn:'小声说话'},
+        {en:'show',cn:'展示'},{en:'anything',cn:'任何东西'},{en:'else',cn:'其他的'},
+        {en:'exhibition',cn:'展览'},{en:'sushi',cn:'寿司'},{en:'teach',cn:'教'},
+        {en:'Canadian',cn:'加拿大的'},{en:'Spanish',cn:'西班牙的'},
+        {en:'library',cn:'图书馆'},{en:'clean',cn:'干净的'},
+        {en:'draw',cn:'画画'},{en:'write',cn:'写字'},{en:'have a look',cn:'看一看'}
+    ]},
+    // ========== 六年级上册 (PEP 6A) ==========
+    { grade:6, semester:'上', unit:1, name:'How can I get there?', words:[
+        {en:'science museum',cn:'科学博物馆'},{en:'post office',cn:'邮局'},{en:'bookstore',cn:'书店'},
+        {en:'cinema',cn:'电影院'},{en:'hospital',cn:'医院'},{en:'crossing',cn:'十字路口'},
+        {en:'turn left',cn:'左转'},{en:'turn right',cn:'右转'},{en:'go straight',cn:'直走'},{en:'street',cn:'街道'},
+        {en:'near',cn:'在...附近'},{en:'next to',cn:'紧邻'},{en:'behind',cn:'在...后面'},
+        {en:'in front of',cn:'在...前面'},{en:'restaurant',cn:'餐厅'},
+        {en:'far',cn:'远的'},{en:'tell',cn:'告诉'},{en:'follow',cn:'跟随'},
+        {en:'GPS',cn:'全球定位系统'},{en:'feature',cn:'特点'}
+    ]},
+    { grade:6, semester:'上', unit:2, name:'Ways to go to school', words:[
+        {en:'on foot',cn:'步行'},{en:'by bus',cn:'乘公交车'},{en:'by plane',cn:'乘飞机'},
+        {en:'by taxi',cn:'乘出租车'},{en:'by ship',cn:'乘船'},{en:'by subway',cn:'乘地铁'},
+        {en:'by train',cn:'乘火车'},{en:'slow down',cn:'减速'},{en:'stop',cn:'停下'},{en:'wait',cn:'等待'},
+        {en:'must',cn:'必须'},{en:'pay attention to',cn:'注意'},
+        {en:'traffic lights',cn:'交通灯'},{en:'helmet',cn:'头盔'},
+        {en:'wear',cn:'穿戴'},{en:'early',cn:'早的'},{en:'fast',cn:'快的'},
+        {en:'ferry',cn:'渡轮'},{en:'sled',cn:'雪橇'},{en:'drive',cn:'驾驶'}
+    ]},
+    { grade:6, semester:'上', unit:3, name:'My weekend plan', words:[
+        {en:'visit my grandparents',cn:'看望祖父母'},{en:'see a film',cn:'看电影'},{en:'take a trip',cn:'去旅行'},
+        {en:'go to the supermarket',cn:'去超市'},{en:'dictionary',cn:'词典'},{en:'comic book',cn:'漫画书'},
+        {en:'word book',cn:'单词书'},{en:'postcard',cn:'明信片'},{en:'tonight',cn:'今晚'},{en:'tomorrow',cn:'明天'},
+        {en:'weekend',cn:'周末'},{en:'plan',cn:'计划'},
+        {en:'why',cn:'为什么'},{en:'space',cn:'太空'},{en:'travel',cn:'旅行'},
+        {en:'half',cn:'一半'},{en:'price',cn:'价格'},{en:'moon',cn:'月亮'},
+        {en:'get together',cn:'聚会'},{en:'lesson',cn:'课'}
+    ]},
+    { grade:6, semester:'上', unit:4, name:'I have a pen pal', words:[
+        {en:'dancing',cn:'跳舞'},{en:'singing',cn:'唱歌'},{en:'reading stories',cn:'读故事'},
+        {en:'playing football',cn:'踢足球'},{en:'doing kung fu',cn:'练武术'},
+        {en:'cooks Chinese food',cn:'做中餐'},{en:'studies Chinese',cn:'学中文'},
+        {en:'goes hiking',cn:'去远足'},{en:'hobbies',cn:'爱好'},{en:'pen pal',cn:'笔友'},
+        {en:'cook',cn:'烹饪'},{en:'study',cn:'学习'},
+        {en:'amazing',cn:'令人惊奇的'},{en:'shall',cn:'将要'},
+        {en:'goal',cn:'目标'},{en:'join',cn:'加入'},{en:'club',cn:'俱乐部'},{en:'share',cn:'分享'},
+        {en:'Canberra',cn:'堪培拉'},{en:'jasmine',cn:'茉莉花'}
+    ]},
+    { grade:6, semester:'上', unit:5, name:'What does he do?', words:[
+        {en:'factory worker',cn:'工厂工人'},{en:'postman',cn:'邮递员'},{en:'businessman',cn:'商人'},
+        {en:'police officer',cn:'警察'},{en:'fisherman',cn:'渔民'},{en:'scientist',cn:'科学家'},
+        {en:'pilot',cn:'飞行员'},{en:'coach',cn:'教练'},{en:'head teacher',cn:'校长'},
+        {en:'if',cn:'如果'},{en:'reporter',cn:'记者'},{en:'use',cn:'使用'},
+        {en:'type',cn:'打字'},{en:'quickly',cn:'快速地'},{en:'secretary',cn:'秘书'},{en:'university',cn:'大学'},
+        {en:'worker',cn:'工人'},{en:'driver',cn:'司机'},
+        {en:'teacher',cn:'老师'},{en:'student',cn:'学生'}
+    ]},
+    { grade:6, semester:'上', unit:6, name:'How do you feel?', words:[
+        {en:'angry',cn:'生气的'},{en:'afraid',cn:'害怕的'},{en:'sad',cn:'难过的'},{en:'worried',cn:'担心的'},
+        {en:'happy',cn:'高兴的'},{en:'ill',cn:'生病的'},{en:'bad',cn:'坏的'},
+        {en:'see a doctor',cn:'看医生'},{en:'do more exercise',cn:'多做运动'},
+        {en:'wear warm clothes',cn:'穿暖和的衣服'},{en:'take a deep breath',cn:'深呼吸'},{en:'count to ten',cn:'数到十'},
+        {en:'chase',cn:'追赶'},{en:'mice',cn:'老鼠(复数)'},{en:'hurt',cn:'受伤'},
+        {en:'stuck',cn:'卡住的'},{en:'pull',cn:'拉'},{en:'everyone',cn:'每个人'},
+        {en:'hear',cn:'听见'},{en:'worry',cn:'担心'}
+    ]},
+    // ========== 六年级下册 (PEP 6B) ==========
+    { grade:6, semester:'下', unit:1, name:'How tall are you?', words:[
+        {en:'younger',cn:'更年轻的'},{en:'older',cn:'更年长的'},{en:'taller',cn:'更高的'},
+        {en:'shorter',cn:'更矮的'},{en:'longer',cn:'更长的'},{en:'thinner',cn:'更瘦的'},
+        {en:'heavier',cn:'更重的'},{en:'bigger',cn:'更大的'},{en:'smaller',cn:'更小的'},{en:'stronger',cn:'更强壮的'},
+        {en:'dinosaur',cn:'恐龙'},{en:'hall',cn:'大厅'},{en:'meter',cn:'米'},
+        {en:'than',cn:'比'},{en:'both',cn:'两者都'},{en:'kilogram',cn:'千克'},
+        {en:'countryside',cn:'乡村'},{en:'lower',cn:'更低的'},{en:'shadow',cn:'影子'},{en:'become',cn:'变成'}
+    ]},
+    { grade:6, semester:'下', unit:2, name:'Last weekend', words:[
+        {en:'cleaned my room',cn:'打扫了我的房间'},{en:'washed my clothes',cn:'洗了我的衣服'},
+        {en:'stayed at home',cn:'待在家里'},{en:'watched TV',cn:'看电视'},{en:'read a book',cn:'读书'},
+        {en:'saw a film',cn:'看电影'},{en:'had a cold',cn:'感冒'},{en:'slept',cn:'睡觉'},
+        {en:'drank tea',cn:'喝茶'},{en:'yesterday',cn:'昨天'},
+        {en:'show',cn:'节目'},{en:'magazine',cn:'杂志'},{en:'better',cn:'更好的'},{en:'faster',cn:'更快的'},
+        {en:'hotel',cn:'旅馆'},{en:'fixed',cn:'修理'},{en:'broken',cn:'破损的'},
+        {en:'lamp',cn:'台灯'},{en:'loud',cn:'大声的'},{en:'enjoy',cn:'享受'}
+    ]},
+    { grade:6, semester:'下', unit:3, name:'Where did you go?', words:[
+        {en:'went camping',cn:'去野营'},{en:'went fishing',cn:'去钓鱼'},{en:'rode a horse',cn:'骑马'},
+        {en:'rode a bike',cn:'骑自行车'},{en:'hurt my foot',cn:'伤了我的脚'},
+        {en:'ate fresh food',cn:'吃新鲜食物'},{en:'went swimming',cn:'去游泳'},
+        {en:'took pictures',cn:'拍照'},{en:'bought gifts',cn:'买礼物'},{en:'holiday',cn:'假日'},
+        {en:'Labour Day',cn:'劳动节'},{en:'mule',cn:'骡子'},{en:'Turpan',cn:'吐鲁番'},
+        {en:'could',cn:'可以'},{en:'till',cn:'直到'},{en:'beach',cn:'沙滩'},
+        {en:'basket',cn:'篮子'},{en:'part',cn:'部分'},{en:'licked',cn:'舔'},{en:'laughed',cn:'笑'}
+    ]},
+    { grade:6, semester:'下', unit:4, name:'Then and now', words:[
+        {en:'dining hall',cn:'饭厅'},{en:'grass',cn:'草坪'},{en:'gym',cn:'体育馆'},
+        {en:'ago',cn:'以前'},{en:'cycling',cn:'骑自行车运动'},{en:'badminton',cn:'羽毛球'},
+        {en:'ice-skate',cn:'滑冰'},{en:'go cycling',cn:'去骑自行车'},
+        {en:'star',cn:'星星'},{en:'easy',cn:'容易的'},{en:'look up',cn:'查阅'},
+        {en:'Internet',cn:'互联网'},{en:'different',cn:'不同的'},{en:'active',cn:'积极的'},
+        {en:'race',cn:'赛跑'},{en:'nothing',cn:'没有什么'},{en:'thought',cn:'想'},
+        {en:'felt',cn:'感觉'},{en:'cheetah',cn:'猎豹'},{en:'dream',cn:'梦'}
+    ]}
+];
+
+// ============================================================
+// 1.2 26个英语字母数据
+// ============================================================
+const LETTERS_DATA = [
+    {upper:'A',lower:'a',eg1:'apple',eg1cn:'苹果',eg2:'ant',eg2cn:'蚂蚁',isVowel:true},
+    {upper:'B',lower:'b',eg1:'book',eg1cn:'书',eg2:'ball',eg2cn:'球',isVowel:false},
+    {upper:'C',lower:'c',eg1:'cat',eg1cn:'猫',eg2:'cake',eg2cn:'蛋糕',isVowel:false},
+    {upper:'D',lower:'d',eg1:'dog',eg1cn:'狗',eg2:'duck',eg2cn:'鸭子',isVowel:false},
+    {upper:'E',lower:'e',eg1:'egg',eg1cn:'蛋',eg2:'elephant',eg2cn:'大象',isVowel:true},
+    {upper:'F',lower:'f',eg1:'fish',eg1cn:'鱼',eg2:'foot',eg2cn:'脚',isVowel:false},
+    {upper:'G',lower:'g',eg1:'girl',eg1cn:'女孩',eg2:'goat',eg2cn:'山羊',isVowel:false},
+    {upper:'H',lower:'h',eg1:'hand',eg1cn:'手',eg2:'hat',eg2cn:'帽子',isVowel:false},
+    {upper:'I',lower:'i',eg1:'ice',eg1cn:'冰',eg2:'igloo',eg2cn:'冰屋',isVowel:true},
+    {upper:'J',lower:'j',eg1:'juice',eg1cn:'果汁',eg2:'jump',eg2cn:'跳',isVowel:false},
+    {upper:'K',lower:'k',eg1:'kite',eg1cn:'风筝',eg2:'key',eg2cn:'钥匙',isVowel:false},
+    {upper:'L',lower:'l',eg1:'lion',eg1cn:'狮子',eg2:'leg',eg2cn:'腿',isVowel:false},
+    {upper:'M',lower:'m',eg1:'milk',eg1cn:'牛奶',eg2:'monkey',eg2cn:'猴子',isVowel:false},
+    {upper:'N',lower:'n',eg1:'nose',eg1cn:'鼻子',eg2:'nurse',eg2cn:'护士',isVowel:false},
+    {upper:'O',lower:'o',eg1:'orange',eg1cn:'橙子',eg2:'ox',eg2cn:'公牛',isVowel:true},
+    {upper:'P',lower:'p',eg1:'pen',eg1cn:'钢笔',eg2:'pig',eg2cn:'猪',isVowel:false},
+    {upper:'Q',lower:'q',eg1:'queen',eg1cn:'女王',eg2:'quiet',eg2cn:'安静的',isVowel:false},
+    {upper:'R',lower:'r',eg1:'red',eg1cn:'红色',eg2:'rabbit',eg2cn:'兔子',isVowel:false},
+    {upper:'S',lower:'s',eg1:'sun',eg1cn:'太阳',eg2:'snake',eg2cn:'蛇',isVowel:false},
+    {upper:'T',lower:'t',eg1:'tiger',eg1cn:'老虎',eg2:'tree',eg2cn:'树',isVowel:false},
+    {upper:'U',lower:'u',eg1:'umbrella',eg1cn:'雨伞',eg2:'up',eg2cn:'向上',isVowel:true},
+    {upper:'V',lower:'v',eg1:'van',eg1cn:'货车',eg2:'violin',eg2cn:'小提琴',isVowel:false},
+    {upper:'W',lower:'w',eg1:'water',eg1cn:'水',eg2:'window',eg2cn:'窗户',isVowel:false},
+    {upper:'X',lower:'x',eg1:'box',eg1cn:'盒子',eg2:'fox',eg2cn:'狐狸',isVowel:false},
+    {upper:'Y',lower:'y',eg1:'yellow',eg1cn:'黄色',eg2:'yo-yo',eg2cn:'溜溜球',isVowel:false},
+    {upper:'Z',lower:'z',eg1:'zoo',eg1cn:'动物园',eg2:'zero',eg2cn:'零',isVowel:false},
+];
+
+// ============================================================
+// 2. 全局状态
+// ============================================================
+let currentGrade = 3;            // 当前年级
+let currentSemester = '上';      // 当前学期
+let currentUnitIndex = 0;        // 当前选中单元索引 (在过滤后列表中的索引)
+let currentWords = [];           // 当前单元单词列表
+let currentMode = 'flash';       // 'flash' | 'match' | 'spell'
+
+// 闪卡状态
+let flashIndex = 0;
+let isFlipped = false;
+
+// 配对状态
+let matchItems = [];
+let selectedIndex = null;
+let matchedPairs = 0;
+
+// 拼写状态
+let spellIndex = 0;
+let spellWords = [];
+
+// 字母学习状态
+let letterFilter = 'all';         // 'all' | 'vowel' | 'consonant'
+
+// 错词本 (localStorage)
+let wrongWords = JSON.parse(localStorage.getItem('yudu_wrong_words') || '[]');
+
+// ============================================================
+// 3. DOM 引用
+// ============================================================
+const gradeSelect = document.getElementById('gradeSelect');
+const semesterSelect = document.getElementById('semesterSelect');
+const unitSelect = document.getElementById('unitSelect');
+const wordCountBadge = document.getElementById('wordCountBadge');
+const gamePanel = document.getElementById('gamePanel');
+const wrongTags = document.getElementById('wrongTags');
+const wrongCount = document.getElementById('wrongCount');
+const subtitleInfo = document.getElementById('subtitleInfo');
+
+// ============================================================
+// 4. 辅助函数
+// ============================================================
+function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function speak(text) {
+    if (!window.speechSynthesis) return alert('您的浏览器不支持语音朗读，请使用Chrome或Edge。');
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.9;
+    utterance.pitch = 1.1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+}
+
+function updateWrongWordsUI() {
+    wrongCount.textContent = `(${wrongWords.length})`;
+    if (wrongWords.length === 0) {
+        wrongTags.innerHTML = '<span style="color:#94a3b8;font-size:0.8rem;">暂无错词，继续加油！</span>';
+    } else {
+        wrongTags.innerHTML = wrongWords.map(w => `<span class="wrong-tag">${w}</span>`).join('');
+    }
+    localStorage.setItem('yudu_wrong_words', JSON.stringify(wrongWords));
+}
+
+// 获取当前年级+学期过滤后的单元列表
+function getFilteredUnits() {
+    return ALL_DATA.filter(d => d.grade === currentGrade && d.semester === currentSemester);
+}
+
+// ============================================================
+// 5. 渲染选择器
+// ============================================================
+function renderGradeSelect() {
+    gradeSelect.innerHTML = '';
+    [3,4,5,6].forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g;
+        opt.textContent = `${g}年级`;
+        gradeSelect.appendChild(opt);
+    });
+    gradeSelect.value = currentGrade;
+    gradeSelect.addEventListener('change', (e) => {
+        currentGrade = parseInt(e.target.value);
+        currentSemester = '上';
+        currentUnitIndex = 0;
+        renderSemesterSelect();
+        renderUnitSelect();
+        updateSubtitle();
+        loadCurrentUnit();
+    });
+}
+
+function renderSemesterSelect() {
+    semesterSelect.innerHTML = '';
+    [{v:'上',t:'上册'},{v:'下',t:'下册'}].forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.v;
+        opt.textContent = s.t;
+        semesterSelect.appendChild(opt);
+    });
+    semesterSelect.value = currentSemester;
+    semesterSelect.addEventListener('change', (e) => {
+        currentSemester = e.target.value;
+        currentUnitIndex = 0;
+        renderUnitSelect();
+        updateSubtitle();
+        loadCurrentUnit();
+    });
+}
+
+function renderUnitSelect() {
+    const units = getFilteredUnits();
+    unitSelect.innerHTML = '';
+    units.forEach((u, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `Unit ${u.unit} · ${u.name}`;
+        unitSelect.appendChild(opt);
+    });
+    unitSelect.value = currentUnitIndex;
+    unitSelect.addEventListener('change', (e) => {
+        currentUnitIndex = parseInt(e.target.value);
+        loadCurrentUnit();
+    });
+}
+
+function updateSubtitle() {
+    subtitleInfo.textContent = `🌟 ${currentGrade}年级${currentSemester === '上' ? '上册' : '下册'} · 同步单词乐园`;
+}
+
+// ============================================================
+// 6. 加载单元 & 渲染面板
+// ============================================================
+function loadCurrentUnit() {
+    const units = getFilteredUnits();
+    if (units.length === 0) {
+        currentWords = [];
+        wordCountBadge.textContent = '📖 0 词';
+        gamePanel.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;">暂无数据</div>';
+        return;
+    }
+    if (currentUnitIndex >= units.length) currentUnitIndex = 0;
+    const unit = units[currentUnitIndex];
+    currentWords = unit.words;
+    wordCountBadge.textContent = `📖 ${currentWords.length} 词`;
+    // 重置各模式状态
+    flashIndex = 0;
+    isFlipped = false;
+    matchedPairs = 0;
+    selectedIndex = null;
+    spellIndex = 0;
+    spellWords = shuffle([...currentWords]);
+    // 根据当前模式渲染
+    renderMode(currentMode);
+}
+
+// ============================================================
+// 7. 模式渲染器
+// ============================================================
+function renderMode(mode) {
+    currentMode = mode;
+    // 高亮tab
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.mode === mode);
+    });
+
+    // 字母模式时隐藏年级/学期/单元选择器，显示字母专用标题
+    const selectorArea = document.querySelector('.selector-area');
+    if (mode === 'letters') {
+        selectorArea.style.display = 'none';
+        subtitleInfo.textContent = '🔤 26个英语字母学习 · 大小写 & 发音';
+        renderLetters();
+    } else {
+        selectorArea.style.display = '';
+        updateSubtitle();
+        if (mode === 'flash') renderFlash();
+        else if (mode === 'match') renderMatch();
+        else if (mode === 'spell') renderSpell();
+    }
+}
+
+// ---------- 7.1 闪卡 ----------
+function renderFlash() {
+    if (currentWords.length === 0) {
+        gamePanel.innerHTML = `<div style="text-align:center;padding:40px;color:#94a3b8;">该单元暂无单词</div>`;
+        return;
+    }
+    const word = currentWords[flashIndex];
+    const total = currentWords.length;
+    const isFlippedClass = isFlipped ? 'flipped' : '';
+
+    gamePanel.innerHTML = `
+        <div class="flashcard-box">
+            <div class="card ${isFlippedClass}" id="flashCard" onclick="toggleFlip()">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="en">${word.en}</div>
+                        <div class="hint">👆 点击翻转</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="cn">${word.cn}</div>
+                        <div class="example">📘 ${word.en}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-text">${flashIndex+1} / ${total}</div>
+            <div class="card-actions">
+                <button class="btn btn-outline" onclick="prevFlash()">◀ 上一个</button>
+                <button class="btn btn-speak" onclick="speak('${word.en}')">🔊</button>
+                <button class="btn btn-outline" onclick="nextFlash()">下一个 ▶</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <button class="btn btn-primary" onclick="markWrong('${word.en}'); nextFlash();">❌ 记入错词本</button>
+            </div>
+        </div>
+    `;
+}
+
+window.toggleFlip = function() {
+    isFlipped = !isFlipped;
+    renderFlash();
+};
+window.nextFlash = function() {
+    if (currentWords.length === 0) return;
+    flashIndex = (flashIndex + 1) % currentWords.length;
+    isFlipped = false;
+    renderFlash();
+};
+window.prevFlash = function() {
+    if (currentWords.length === 0) return;
+    flashIndex = (flashIndex - 1 + currentWords.length) % currentWords.length;
+    isFlipped = false;
+    renderFlash();
+};
+window.markWrong = function(word) {
+    if (!wrongWords.includes(word)) {
+        wrongWords.push(word);
+        updateWrongWordsUI();
+    }
+};
+
+// ---------- 7.2 配对 ----------
+function renderMatch() {
+    if (currentWords.length === 0) {
+        gamePanel.innerHTML = `<div style="text-align:center;padding:40px;color:#94a3b8;">该单元暂无单词</div>`;
+        return;
+    }
+    // 构建配对数据：每个单词生成两个条目 (en, cn)
+    const items = [];
+    currentWords.forEach((w, idx) => {
+        items.push({ id: idx, type: 'en', text: w.en, pairId: idx });
+        items.push({ id: idx, type: 'cn', text: w.cn, pairId: idx });
+    });
+    matchItems = shuffle(items);
+    matchedPairs = 0;
+    selectedIndex = null;
+
+    renderMatchGrid();
+}
+
+function renderMatchGrid() {
+    const totalPairs = currentWords.length;
+    const isComplete = matchedPairs === totalPairs;
+
+    let html = `<div style="margin-bottom:12px;font-weight:600;color:#475569;">配对进度: ${matchedPairs}/${totalPairs}</div>`;
+    if (isComplete) {
+        html += `<div style="text-align:center;padding:20px;background:#dcfce7;border-radius:30px;color:#166534;">🎉 太棒啦！全部配对成功！</div>`;
+    } else {
+        html += `<div class="match-grid">`;
+        matchItems.forEach((item, idx) => {
+            const matched = item.matched || false;
+            const selected = (selectedIndex === idx);
+            let cls = 'match-item';
+            if (matched) cls += ' matched';
+            if (selected) cls += ' selected';
+            html += `<div class="${cls}" data-index="${idx}" onclick="handleMatchClick(${idx})">${item.text}</div>`;
+        });
+        html += `</div>`;
+        html += `<div style="margin-top:16px;text-align:center;"><button class="btn btn-outline" onclick="renderMatch()">🔄 重新洗牌</button></div>`;
+    }
+    gamePanel.innerHTML = html;
+}
+
+window.handleMatchClick = function(index) {
+    const item = matchItems[index];
+    if (item.matched) return;
+
+    if (selectedIndex === null) {
+        // 首次选中
+        selectedIndex = index;
+        renderMatchGrid();
+        return;
+    }
+
+    // 已选中一个，尝试配对
+    const firstItem = matchItems[selectedIndex];
+    if (firstItem.matched) {
+        selectedIndex = null;
+        renderMatchGrid();
+        return;
+    }
+
+    const secondItem = item;
+    // 不能选同一个
+    if (selectedIndex === index) {
+        selectedIndex = null;
+        renderMatchGrid();
+        return;
+    }
+
+    // 判断是否配对 (同一个pairId 且 不同类型)
+    if (firstItem.pairId === secondItem.pairId && firstItem.type !== secondItem.type) {
+        // 正确
+        firstItem.matched = true;
+        secondItem.matched = true;
+        matchedPairs++;
+        selectedIndex = null;
+        renderMatchGrid();
+        // 如果全部完成，自动刷新显示完成状态
+    } else {
+        // 错误: 闪烁红色提示
+        const els = document.querySelectorAll('.match-item');
+        els[selectedIndex].classList.add('wrong');
+        els[index].classList.add('wrong');
+        setTimeout(() => {
+            els[selectedIndex].classList.remove('wrong');
+            els[index].classList.remove('wrong');
+        }, 300);
+        selectedIndex = null;
+        // 延迟重置选中状态，但不重新渲染整个grid，防止闪烁
+        setTimeout(() => renderMatchGrid(), 400);
+    }
+};
+
+// ---------- 7.3 拼写 ----------
+function renderSpell() {
+    if (currentWords.length === 0) {
+        gamePanel.innerHTML = `<div style="text-align:center;padding:40px;color:#94a3b8;">该单元暂无单词</div>`;
+        return;
+    }
+    if (spellWords.length === 0) {
+        // 所有词已拼完，重置
+        spellWords = shuffle([...currentWords]);
+        spellIndex = 0;
+    }
+    if (spellIndex >= spellWords.length) {
+        spellIndex = 0;
+    }
+    const word = spellWords[spellIndex];
+    if (!word) {
+        gamePanel.innerHTML = `<div style="text-align:center;padding:40px;">🎯 全部完成！</div>`;
+        return;
+    }
+
+    gamePanel.innerHTML = `
+        <div class="spell-box">
+            <div style="display:flex;gap:12px;align-items:center;">
+                <span style="font-weight:600;color:#475569;">📝 拼写第 ${spellIndex+1}/${spellWords.length} 词</span>
+                <button class="btn btn-speak" onclick="speak('${word.en}')">🔊 听发音</button>
+            </div>
+            <div class="spell-prompt">中文: <span style="color:#b45309;">${word.cn}</span></div>
+            <div class="spell-input-area">
+                <input type="text" id="spellInput" placeholder="输入英文..." autocomplete="off" />
+                <button class="btn btn-primary" onclick="checkSpell()">✅ 检查</button>
+                <button class="btn btn-outline" onclick="skipSpell()">⏭ 跳过</button>
+            </div>
+            <div class="spell-feedback" id="spellFeedback"></div>
+            <div style="font-size:0.8rem;color:#94a3b8;">💡 提示: 点击喇叭听发音，输入单词后按回车</div>
+        </div>
+    `;
+    const input = document.getElementById('spellInput');
+    if (input) {
+        input.focus();
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkSpell(); });
+    }
+}
+
+window.checkSpell = function() {
+    const input = document.getElementById('spellInput');
+    const feedback = document.getElementById('spellFeedback');
+    if (!input || !feedback) return;
+    const val = input.value.trim().toLowerCase();
+    const word = spellWords[spellIndex];
+    if (!word) return;
+
+    if (val === word.en.toLowerCase()) {
+        feedback.className = 'spell-feedback correct';
+        feedback.textContent = '✅ 完全正确！太棒啦！';
+        // 从拼写列表中移除
+        spellWords.splice(spellIndex, 1);
+        setTimeout(() => {
+            renderSpell();
+        }, 800);
+    } else {
+        feedback.className = 'spell-feedback wrong';
+        feedback.textContent = `❌ 不对哦，再想想... (提示: ${word.en.length} 个字母)`;
+        input.value = '';
+        input.focus();
+        // 记入错词本
+        if (!wrongWords.includes(word.en)) {
+            wrongWords.push(word.en);
+            updateWrongWordsUI();
+        }
+    }
+};
+
+window.skipSpell = function() {
+    const word = spellWords[spellIndex];
+    if (word && !wrongWords.includes(word.en)) {
+        wrongWords.push(word.en);
+        updateWrongWordsUI();
+    }
+    spellWords.splice(spellIndex, 1);
+    renderSpell();
+};
+
+// ---------- 7.4 字母学习 ----------
+window.renderLetters = function() {
+    letterFilter = 'all';
+    renderLetterGrid();
+};
+
+function renderLetterGrid() {
+    let filtered = LETTERS_DATA;
+    if (letterFilter === 'vowel') {
+        filtered = LETTERS_DATA.filter(l => l.isVowel);
+    } else if (letterFilter === 'consonant') {
+        filtered = LETTERS_DATA.filter(l => !l.isVowel);
+    }
+
+    let html = `
+        <div class="letter-tabs">
+            <button class="letter-tab ${letterFilter==='all'?'active':''}" onclick="setLetterFilter('all')">🔤 全部(26)</button>
+            <button class="letter-tab ${letterFilter==='vowel'?'active':''}" onclick="setLetterFilter('vowel')">🟡 元音(5)</button>
+            <button class="letter-tab ${letterFilter==='consonant'?'active':''}" onclick="setLetterFilter('consonant')">🔵 辅音(21)</button>
+        </div>
+        <div class="letter-grid">
+    `;
+    filtered.forEach((l, idx) => {
+        const vowelClass = l.isVowel ? ' vowel' : '';
+        const origIdx = LETTERS_DATA.indexOf(l);
+        html += `
+            <div class="letter-card${vowelClass}" onclick="showLetterDetail(${origIdx})">
+                <div class="upper">${l.upper}</div>
+                <div class="lower">${l.lower}</div>
+            </div>
+        `;
+    });
+    html += `</div>
+        <div style="text-align:center;margin-top:16px;color:#94a3b8;font-size:0.8rem;">💡 点击字母卡片查看详情和发音</div>
+    `;
+    gamePanel.innerHTML = html;
+}
+
+window.setLetterFilter = function(filter) {
+    letterFilter = filter;
+    renderLetterGrid();
+};
+
+window.showLetterDetail = function(index) {
+    const l = LETTERS_DATA[index];
+    gamePanel.innerHTML = `
+        <div class="letter-detail">
+            <div class="letter-big">
+                <span class="up">${l.upper}</span>
+                <span class="lo">${l.lower}</span>
+            </div>
+            <button class="letter-voice-btn" onclick="speak('${l.upper}')">🔊</button>
+            <div style="font-weight:600;color:#5a6c8a;font-size:0.9rem;">点击喇叭听字母发音</div>
+            <div style="font-weight:700;color:#1e2b4f;margin-top:4px;">示例单词：</div>
+            <div class="letter-examples">
+                <div class="letter-example" onclick="speak('${l.eg1}')" style="cursor:pointer;">
+                    <div class="eg-en">${l.eg1} 🔊</div>
+                    <div class="eg-cn">${l.eg1cn}</div>
+                </div>
+                <div class="letter-example" onclick="speak('${l.eg2}')" style="cursor:pointer;">
+                    <div class="eg-en">${l.eg2} 🔊</div>
+                    <div class="eg-cn">${l.eg2cn}</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+                <button class="btn btn-outline" onclick="prevLetter(${index})">◀ 上一个</button>
+                <button class="btn btn-outline" onclick="renderLetterGrid()">📋 返回列表</button>
+                <button class="btn btn-outline" onclick="nextLetter(${index})">下一个 ▶</button>
+            </div>
+        </div>
+    `;
+};
+
+window.prevLetter = function(index) {
+    const newIdx = (index - 1 + LETTERS_DATA.length) % LETTERS_DATA.length;
+    showLetterDetail(newIdx);
+};
+
+window.nextLetter = function(index) {
+    const newIdx = (index + 1) % LETTERS_DATA.length;
+    showLetterDetail(newIdx);
+};
+
+// ============================================================
+// 8. 切换模式事件
+// ============================================================
+document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+        const mode = this.dataset.mode;
+        if (mode === 'spell') {
+            spellWords = shuffle([...currentWords]);
+            spellIndex = 0;
+        }
+        renderMode(mode);
+    });
+});
+
+// ============================================================
+// 9. 清空错词本
+// ============================================================
+document.getElementById('clearWrongBtn').addEventListener('click', function() {
+    if (confirm('确定清空所有错词吗？')) {
+        wrongWords = [];
+        updateWrongWordsUI();
+    }
+});
+
+// ============================================================
+// 10. 初始化
+// ============================================================
+function init() {
+    renderGradeSelect();
+    renderSemesterSelect();
+    renderUnitSelect();
+    updateSubtitle();
+    currentUnitIndex = 0;
+    loadCurrentUnit();
+    updateWrongWordsUI();
+}
+
+init();
+
+</script>
+</body>
+</html>
